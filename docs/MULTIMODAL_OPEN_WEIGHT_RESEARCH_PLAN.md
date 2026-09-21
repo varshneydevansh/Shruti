@@ -17,6 +17,11 @@ Shruti's source of truth remains acoustic evidence and `ShrutiTranscript`.
 
 ## Hypotheses
 
+Named research records:
+
+- [Parakeet Redux compression](PARAKEET_REDUX_COMPRESSION_RESEARCH.md): dedicated ASR compression and CPU execution reference, including material noise regressions and absent Indic coverage.
+- [AliceAI Foundation](ALICEAI_FOUNDATION_RESEARCH.md): text-only hybrid MoE reference for future Kriti architecture experiments; no direct Shruti acoustic or aKriti visual capability, and unsuitable for current local deployment.
+
 ### H1: lightweight audio projection
 
 Project framed waveform or spectral features into a shared decoder space with fewer dedicated encoder layers.

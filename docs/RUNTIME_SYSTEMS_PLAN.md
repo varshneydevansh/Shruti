@@ -69,3 +69,9 @@ For each candidate record:
 - per-language CER/WER and code-switch behavior.
 
 Short-audio multimodal success is not evidence of device dictation readiness.
+
+## 7. Encoder compression research
+
+See [ternary ASR compression research](PARAKEET_REDUX_COMPRESSION_RESEARCH.md) for the external evidence, limits and owned ASR-COMP-01 experiment. Compare baseline precision, INT8 and then ternary encoder variants with matched recognition and streaming evaluation. Packed weight storage and packed execution are separate requirements. Report peak RAM, activation/state costs, unpacking overhead and sustained performance in addition to checkpoint size.
+
+Parameter ranges do not determine device eligibility: measured quality, latency, storage, memory and power do. Do not promote noisy-speech regressions on the strength of clean-audio throughput.

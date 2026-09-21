@@ -37,6 +37,8 @@
 
 ## Phase 5: first integrations
 
+Before deployment promotion, optionally run [ASR-COMP-01](../docs/PARAKEET_REDUX_COMPRESSION_RESEARCH.md) after the baseline and INT8 measurements exist. Ternary training and packed execution are experiments, not prerequisites for the first usable Tiny model. Keep streaming, noise, code-switch, names/numbers and confidence gates intact.
+
 - Bolio local runtime adapter;
 - LibreOffice dictation preview;
 - text/Markdown export.
