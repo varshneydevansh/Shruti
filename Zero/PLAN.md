@@ -47,6 +47,7 @@ Gate: reproducible report on unseen fixtures.
 
 ## Phase 5: systems laboratory
 
+- Follow [ASR-MEM-01](../docs/ASR_MEMORY_EXPERIMENT_PLAN.md) once Phase 4 has reproducible unseen-audio results; an overfit demonstration alone cannot establish the accuracy gate.
 - profile data loading, frontend, forward, backward, optimizer;
 - compare FP32 and FP16;
 - identify one measured bottleneck;
@@ -61,4 +62,3 @@ Gate: before/after report with accuracy unchanged within tolerance.
 - ShrutiTranscript output.
 
 Gate: one command produces text, timings, confidence placeholder, and provenance.
-

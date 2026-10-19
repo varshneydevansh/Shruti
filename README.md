@@ -81,7 +81,39 @@ Read:
 - docs/BOLIO_PRODUCT_LANE.md
 - docs/BOLIO_CROSS_DEVICE_PLAN.md
 
+## Memory efficiency research
+
+Read [Phonon-2 and MAI streaming research](docs/PHONON_2_AND_MAI_STREAMING_RESEARCH.md) and [ASR-MEM-01: runtime memory experiment](docs/ASR_MEMORY_EXPERIMENT_PLAN.md).
+
+The first optimization milestone is a measured reduction in a working recognizer's peak runtime memory while preserving its accuracy and responsiveness. Download size, loaded weights, activations, streaming state, and runtime allocations are separate measurements. Start with profiling and INT8; lower-bit kernels and adaptive decoding follow only when the baseline identifies a useful opportunity.
+
+These are research plans. No Phonon/Microsoft weights or runtime have been adopted, and no Shruti memory or accuracy improvement has been measured by this documentation change. Zero's runnable ASR baseline and unseen-audio evaluation remain prerequisites.
+
+### Recursive depth and low-bit research
+
+Read [Recursive and Low-Bit ASR Research](docs/RECURSIVE_AND_LOW_BIT_ASR_RESEARCH_PLAN.md) for the recursive-model announcement assessment, shared-depth CTC references, low-bit speech prior art and training-memory lessons.
+
+The five lanes remain compact execution, precision-aware training, bounded state, selective compute and Indic accuracy. Study fixed recursion before adaptive exits, prove streaming-state transitions before changing chunk depth, and quantize only after ordinary controls. A depth exit is not a transcript commit; repeated agreement is not independent voting. Bolio remains the cross-device application lane.
+
+All added cards are planned, not run. No external speech engine, weights, labels or training framework has been adopted, and no novelty or performance claim is made.
+
+## Future TTS and Indic pronunciation research
+
+Read [TTS Normalization and Small-Model Research](docs/TTS_NORMALIZATION_AND_SMALL_MODEL_RESEARCH_PLAN.md) for the Ahenk source assessment, owned pronunciation contracts, chronological learning phases and planned synthesis/runtime experiments.
+
+The strongest near-term learning opportunity is source-preserving number/date/unit normalization for one explicit locale. Acoustic generation, audio decoding, expressive styles and browser/mobile deployment remain separate later gates. TTS model sizes do not redefine the Zero/Tiny/Small/Core ASR tiers.
+
+The ownership lock remains unchanged: no external speech engine, normalizer implementation, generated training material or teacher outputs are imported. Approved open weights, if any, require their own experiment and lineage record. Speech recognition remains the first objective; Bolio is the cross-device consuming product.
+
 ## Project principles
+
+### Evidence and adaptive-compute research
+
+Read [Indic Evidence, Typed Forms and Adaptive Compute](docs/INDIC_EVIDENCE_AND_ADAPTIVE_COMPUTE_RESEARCH_PLAN.md) for the independently checked research report, TTS-free contextual recognition candidates, realistic hard-negative fixtures and seven gated research cards.
+
+Prioritize typed spoken/written views and an owned Hindi/English/Hinglish hard-case benchmark around the working ASR baseline. The transcript contract's research extension is a proposal, not an implemented schema migration. Selective recurrence, shared future-activity heads and owned synthetic augmentation remain later experiments; external teacher outputs remain blocked.
+
+Potential differentiation comes from measured critical-error/resource tradeoffs, permissioned evaluation data, correction usability and local integration. No novelty, performance, model approval or durable business advantage is claimed by this plan.
 
 - Build-first learning: every concept must connect to a runnable experiment.
 - Local-first: recordings and transcripts stay on the user device by default.

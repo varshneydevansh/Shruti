@@ -93,3 +93,25 @@ The same transcript may be rendered through different explicit views:
 - `application_used`: exact text or segment references used for an insertion or action.
 
 Consumers must request a view deliberately. No API may silently substitute normalized or corrected text for model-verbatim evidence.
+
+## Proposed research extension: typed form evidence
+
+Date: 2026-10-18. Status: design proposal; the minimum `0.1` object above is unchanged. No serializer, migration or consumer support is implemented by this note.
+
+See [Indic Evidence and Adaptive Compute](INDIC_EVIDENCE_AND_ADAPTIVE_COMPUTE_RESEARCH_PLAN.md). A future version may attach typed interpretation candidates to existing segment/span identities:
+
+| Proposed information | Requirement |
+|---|---|
+| Source span and revision | Reference audio timing plus the exact verbatim segment revision; declare text offset units |
+| Spoken and written forms | Preserve separately; presentation must not overwrite model output or human correction |
+| Entity type and exact value | Number, amount, date, unit, identifier or cell address; decimal strings/integer scale where needed |
+| Support and alternatives | Explicit acoustic/text support versus context inference; preserve competing/null candidates |
+| Normalization decision | Required, preserve literal, ambiguous or unsupported, with rule/lexicon version |
+| Calibration and model identity | Record score kind and calibration revision; absence of calibration is not a probability |
+| Application proposal | Reference committed evidence and action policy separately; a typed cell address is not permission to edit |
+
+Critical example: a phrase denoting 125000 must not acquire a currency solely because a presentation rule prefers money formatting. Wrong document vocabulary must not overwrite a different name that was actually spoken.
+
+Keep partial/committed state distinct from interpretation certainty. A later typed correction is a new history event, not a silent mutation of the source transcript. Repeated model agreement is not independent evidence.
+
+Raw audio may have been deleted according to the retention policy. A surviving hash/reference must then record that evidence is unavailable for replay, rather than pretending a verifier reread it. Training eligibility stays false by default and is separate from permission to retain or display a correction.

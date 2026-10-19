@@ -20,6 +20,7 @@ Shruti's source of truth remains acoustic evidence and `ShrutiTranscript`.
 Named research records:
 
 - [Parakeet Redux compression](PARAKEET_REDUX_COMPRESSION_RESEARCH.md): dedicated ASR compression and CPU execution reference, including material noise regressions and absent Indic coverage.
+- [Phonon-2 and MAI streaming](PHONON_2_AND_MAI_STREAMING_RESEARCH.md): low-bit ASR storage versus expanded runtime memory, English-only compression evidence, and precisely defined endpoint latency. Start with the owned [ASR-MEM-01](ASR_MEMORY_EXPERIMENT_PLAN.md) baseline and INT8 experiment.
 - [AliceAI Foundation](ALICEAI_FOUNDATION_RESEARCH.md): text-only hybrid MoE reference for future Kriti architecture experiments; no direct Shruti acoustic or aKriti visual capability, and unsuitable for current local deployment.
 
 ### H1: lightweight audio projection

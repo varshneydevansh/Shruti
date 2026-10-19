@@ -122,3 +122,21 @@ Measure independently:
 - long-session reconnect, compaction, and handoff correctness.
 
 Report full-duplex results per language, acoustic route, device, session duration, and floor-event category. Average WER cannot substitute for interaction evaluation.
+
+## 10. Memory and streaming comparison protocol
+
+Use [ASR-MEM-01](ASR_MEMORY_EXPERIMENT_PLAN.md) for the first controlled optimization, informed by [Phonon-2 and MAI streaming research](PHONON_2_AND_MAI_STREAMING_RESEARCH.md).
+
+Report distinct sizes: compressed download, installed checkpoint, loaded weights, steady process memory, peak process memory including initialization, and accelerator allocated/reserved memory where available. Record the allocator, sampling interval, process-tree scope, and memory metric units. Shared CPU/GPU memory may overlap; label the reports rather than summing them.
+
+Define timing origins explicitly:
+
+- speech onset to first partial displayed in Bolio;
+- speech-end audio sample to final committed text, including detector wait;
+- endpoint signal to final committed text, excluding the preceding detector wait;
+- first transcript event after an endpoint signal, separately from first partial after speech onset;
+- model-only, frontend, transport, and application insertion time where separately measurable.
+
+Benchmark explicit endpointing and automatic endpointing separately. Report warm single-stream p50/p95 latency, cold initialization, partial revisions, and packet pacing. Report batched file throughput separately from dictation latency. Fake streaming of a complete utterance cannot establish causal inference.
+
+Freeze tolerances before a run. Use paired per-clip results and uncertainty intervals; a confidence interval covering zero does not prove equivalent accuracy. A pilot with insufficient data remains provisional even if its observed WER is unchanged. Native-script, names/numbers, silence, noise, and code-switch slices retain individual gates.

@@ -28,6 +28,10 @@
 - static-shape and dynamic-shape comparison;
 - package-size measurement.
 
+Follow [ASR-MEM-01](../docs/ASR_MEMORY_EXPERIMENT_PLAN.md) for the matched baseline, memory accounting, fixed evaluation slices, and INT8 acceptance gate. Carry its measurements into live dictation: first partial from speech onset, stable commit latency, automatic endpointing, and bounded state over sustained sessions. Do not infer streaming performance from fast audio-file processing.
+
+Lower-bit execution is a later ablation. A compact download that expands into a dense encoder must declare that expansion and its actual RAM/VRAM cost.
+
 ### Phase 4.1: compact architecture ablations
 
 - compare the owned acoustic frontend against a lightweight projection only after the Tiny baseline passes;

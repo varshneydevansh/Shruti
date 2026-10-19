@@ -87,3 +87,20 @@ The strongest public artifacts will be:
 - an INT8 deployment report showing speed, memory, and CER/WER;
 - an upstream contribution to PyTorch, MLX, ONNX Runtime, llama.cpp, or a speech runtime based on an issue proven by profiling.
 
+## 5. Later TTS and pronunciation laboratories
+
+See [TTS Normalization and Small-Model Research](TTS_NORMALIZATION_AND_SMALL_MODEL_RESEARCH_PLAN.md). These laboratories complement, rather than reorder, the ASR-first path.
+
+| Order | Concept | Owned exercise | Required explanation |
+|---:|---|---|---|
+| T1 | Unicode, locale and typed parsing | Distinguish an amount, date, identifier, phone number and unit before pronunciation | Why equal-looking digits can require different spoken forms |
+| T2 | Forward versus inverse normalization | Keep original text, spoken plan and dictation display format separate | Why pronunciation expansion must not edit the source or imply a lossless inverse |
+| T3 | Duration and monotonic alignment | A tiny text-to-audio alignment exercise | How text positions map to generated frames and source highlighting |
+| T4 | Acoustic latents and waveform decoding | Explain the model/decoder boundary and sample rate | Why a compact acoustic model is not the complete memory or compute budget |
+| T5 | Flow matching and Euler integration | Learn a toy conditional generation trajectory before speech-scale training | Why sampling steps and classifier-free guidance change execution cost |
+| T6 | Fine-tuning and initialization | Design a controlled comparison on eligible data, without running it by default | Why adapting pretrained weights is not training from scratch or merely quantizing a teacher |
+| T7 | Human and automatic evaluation | Design cases with wrong numbers, units, names and negation | Why round-trip ASR WER and one listener cannot establish synthesis correctness/naturalness |
+| T8 | Native versus browser execution | Specify CPU/WASM and GPU backends, cancellation and bounded buffers | Why download size, total generation speed and first-audio latency are different measurements |
+
+These are proposed learning artifacts, not completed lessons. No external implementation or teacher-generated corpus is adopted; open-weight experiments require the ownership/licensing gate.
+
