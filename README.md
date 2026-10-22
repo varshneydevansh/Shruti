@@ -10,7 +10,7 @@ Shruti is not an application wrapper around a hosted speech API. License-compati
 
 | Tier | Purpose | Initial scale | Primary runtime |
 |---|---|---:|---|
-| Shruti Zero | Learn and implement the full ASR path from scratch | 5M-20M parameters | RTX 2060 research |
+| Shruti Zero | Learn and implement the full ASR path from scratch | 5M-20M parameters | local / optional Colab research |
 | Shruti Tiny | Streaming local dictation and commands | 15M-50M parameters | laptop CPU/GPU, later mobile |
 | Shruti Small | High-quality multilingual local transcription | 80M-250M parameters | desktop GPU, Apple Silicon, capable CPU |
 | Shruti Core | Robust long-form and domain-adapted transcription | 300M-800M parameters | workstation/on-premise |
@@ -72,6 +72,8 @@ capture or audio file
 Read:
 
 - docs/ARCHITECTURE.md
+- docs/SHARED_DECISION_CONTRACT_V0.md
+- docs/LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md
 - docs/LEARNING_MAP.md
 - docs/TRANSCRIPT_SPEC.md
 - docs/EVALUATION.md
@@ -82,6 +84,8 @@ Read:
 - docs/BOLIO_CROSS_DEVICE_PLAN.md
 
 ## Memory efficiency research
+
+Current ordering, 2026-10-22: Zero must recognize unseen audio; Tiny then establishes fixed-depth bounded streaming before product-facing shared-depth, adaptive-exit, general decision-model or diffusion comparisons. Small offline ablations remain useful learning exercises, not streaming capability claims. See [the corrected research sequence](docs/SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md).
 
 Read [Phonon-2 and MAI streaming research](docs/PHONON_2_AND_MAI_STREAMING_RESEARCH.md) and [ASR-MEM-01: runtime memory experiment](docs/ASR_MEMORY_EXPERIMENT_PLAN.md).
 
@@ -97,13 +101,33 @@ The five lanes remain compact execution, precision-aware training, bounded state
 
 All added cards are planned, not run. No external speech engine, weights, labels or training framework has been adopted, and no novelty or performance claim is made.
 
+## Compute and resumable experiments
+
+Read [the local/Colab workflow](docs/COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md). The RTX 2060's 6 GB VRAM is not the training ceiling: optionally authorized Colab resources can support larger owned experiments when the actual configuration fits. Local CPU/Mac/LibreOffice latency, full memory and sustained streaming must still be measured on their deployment targets.
+
+The notebook should launch repository-owned code with pinned data/configuration, declared budgets and complete durable checkpoints. Compatible continuation, cross-hardware continuation and weights-only restart are distinct; none is proven by these plans. Cloud data transfer, downloads, paid compute and execution need their own authorization.
+
+Diffusion, recoverable/adaptive computation and extreme quantization remain experiments, not selected architecture. Read [Selective Refinement and Diffusion Research](docs/SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md) for Aurora topology, CTC tokenization, streaming-first ordering, candidate recovery and source references.
+
 ## Future TTS and Indic pronunciation research
 
-Read [TTS Normalization and Small-Model Research](docs/TTS_NORMALIZATION_AND_SMALL_MODEL_RESEARCH_PLAN.md) for the Ahenk source assessment, owned pronunciation contracts, chronological learning phases and planned synthesis/runtime experiments.
+Read [TTS Normalization and Small-Model Research](docs/TTS_NORMALIZATION_AND_SMALL_MODEL_RESEARCH_PLAN.md) for owned pronunciation contracts, chronological phases and planned synthesis/runtime experiments. [Pocket TTS and Gradium Phonon Research](docs/POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md) adds compact-model/native-runtime references alongside Ahenk, with source and licensing limits.
 
 The strongest near-term learning opportunity is source-preserving number/date/unit normalization for one explicit locale. Acoustic generation, audio decoding, expressive styles and browser/mobile deployment remain separate later gates. TTS model sizes do not redefine the Zero/Tiny/Small/Core ASR tiers.
 
-The ownership lock remains unchanged: no external speech engine, normalizer implementation, generated training material or teacher outputs are imported. Approved open weights, if any, require their own experiment and lineage record. Speech recognition remains the first objective; Bolio is the cross-device consuming product.
+[Owned CTC Forced Alignment](docs/CTC_FORCED_ALIGNMENT_PLAN.md) is an optional post-ASR path from independently supplied text to reviewed source-audio timings. It does not verify spoken words, generate trusted transcripts or automatically make segments training-eligible.
+
+[Voxtral 3 Streaming Research](docs/VOXTRAL_3_STREAMING_RESEARCH.md) maps context biasing, commit/lookahead policy, bounded state and turn evidence to the existing research lanes. V3 API claims are separate from older open weights; risk-aware Indic commitment is a hypothesis, not a novelty or performance claim.
+
+The ownership lock remains unchanged: no external speech engine, normalizer/aligner implementation, generated training material or teacher outputs are imported. Model, codec and voice weights each need approval and lineage. Speech recognition remains first; Bolio is the cross-device consuming product. Alignment/TTS are planned research, not delivered features, and must not block Tiny's fixed streaming baseline.
+
+## Shared decisions and current dictation research
+
+Read [Shared Local Decision v0](docs/SHARED_DECISION_CONTRACT_V0.md) and [Local Dictation and Typed Decisions](docs/LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md). This is design work, not an implemented schema or new model.
+
+Share observations, evidence/version bookkeeping and calibration/evaluation tooling with aKriti, not a universal verifier. Shruti acoustic and aKriti visual heads remain separate with scoped calibration; product policy owns commit, replay, review and action permissions.
+
+The twelve-project assessment distinguishes model work from integration, preview from causal streaming, code from weight licensing, and normalized text from acoustic evidence. General Jev-like decisions, shared weights and size targets remain later experiments. Target a measured Hindi/English/Hinglish critical-error/resource frontier, not an unmeasured superiority or novelty claim.
 
 ## Project principles
 

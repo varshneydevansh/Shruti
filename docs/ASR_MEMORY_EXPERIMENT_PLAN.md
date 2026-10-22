@@ -155,3 +155,15 @@ Weight sharing lowers unique parameters, not necessarily block work, saved activ
 Sensitivity-aware sub-1-bit ASR and confidence-based early exits already have prior art. Any project-specific contribution must be established through held-out Indic recognition, critical-token accuracy, calibrated false-exit/false-commit rates and bounded local execution.
 
 No large-model distillation or QAT job is authorized. Source-derived parameters, elapsed GPU allocations, host memory, transfer/replay cost and actual operator precision remain independent evidence fields.
+
+## 10. Colab Scope and Promotion Ordering, 2026-10-20
+
+The RTX 2060's 6 GB is not the training ceiling. [Resumable Colab Experiments](COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md) permits planning larger owned controls on actually assigned hardware, subject to data permission and a separately authorized compute/storage/cost budget. No particular accelerator, complete large-model reproduction or paid allocation is promised.
+
+Keep ASR-MEM-01's first floating-point/INT8 question isolated. An offline Zero memory lab can follow unseen-audio evaluation; live dictation claims additionally require Tiny's fixed-depth bounded streaming baseline. Product-facing shared-depth/adaptive/diffusion results must be compared against that streaming control, not an unrelated completed-WAV throughput number.
+
+Record whether weights are expanded at load, reconstructed per layer/tile or consumed by native integer kernels. Aurora's compact INT8 artifact uses floating-point dequantized linear operations; its precision-specific benchmark results do not prove the same memory/speed behavior on our runtime or Indic data.
+
+The [selective-refinement plan](SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md) adds candidate-coverage, non-escalated-error and bounded-source-retention gates. Diffusion and extreme precision remain optional hypotheses, not architecture requirements or substitutes for profiling. Checkpoint memory during training, inference working memory and durable checkpoint size remain different quantities.
+
+All status/results remain planned/unrun unless a separately authorized run produces an attributable report. This supplement starts no training, download, export, benchmark or recovery test.

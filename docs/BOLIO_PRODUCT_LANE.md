@@ -19,7 +19,7 @@ Bolio remains a separate product repository. It should not become the name of th
 
 ## Product thesis
 
-Bolio is not only a dictation shell. Its durable advantage should come from combining an owned local speech runtime with a shared cross-device workspace and safe application actions.
+Bolio is not only a dictation shell. Potential advantage must be demonstrated through lower correction burden, predictable local execution, a shared cross-device workspace and safe actions; architecture choices alone do not establish a durable moat.
 
 ~~~text
 say something
@@ -37,7 +37,7 @@ Bolio should compete on measurable outcomes:
 - low correction burden rather than an unsupported universal accuracy claim;
 - consistent sessions and notes across desktop, mobile, browser, and LibreOffice;
 - structured Writer, Calc, and Impress operations instead of blind text pasting;
-- traceable corrections that improve Shruti through an offline, versioned training process;
+- traceable local corrections, with separate explicit eligibility/consent before any offline, versioned Shruti training process;
 - privacy that does not require a cloud account for core use.
 
 The first proof of differentiation is not a complete meeting platform. It is dependable local dictation plus one previewable structured LibreOffice workflow using the same contracts that later clients will consume.
@@ -83,3 +83,20 @@ The model/runtime and Bolio application may have different distribution choices.
 ## Why the name works
 
 Bolio is short, memorable, and associated with speaking into text. It is the user-facing cross-device voice workspace while Shruti remains the technical model and runtime family.
+
+## Research-informed dictation slice, 2026-10-22
+
+Read [the twelve-project assessment](LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md) and [shared contract](SHARED_DECISION_CONTRACT_V0.md). They are references, not adopted apps or proof of delivered Bolio features.
+
+First deliver useful ASR-backed local dictation, then one previewable LibreOffice operation. TTS, meetings, full-duplex, sync and general Jev-like decisions do not block that slice.
+
+- Distinguish preview, native streaming, stable display, literal commit and actual insertion.
+- Separate formatting, typed rendering, acoustic repair, explicit rewriting and actions; retain source-linked reversible history.
+- Recheck focus/destination/permission before insertion; on mismatch offer labelled recovery instead of pasting into another window.
+- Reject cancelled/stale results and prevent duplicate insertion.
+- Collect screen/document context only with scoped permission; it cannot override contradictory speech.
+- Measure actual insertion, correction time, shortcut/permission recovery, interruptions, deletion/privacy, memory/battery and native undo, not only ASR throughput.
+- Declare local core, optional cloud, analytics, downloads and cross-device transfer separately.
+- Keep corrections local by default; personal lexicon, history retention and global training have distinct permissions.
+
+Acoustic observations may inform policy but do not authorize sending, code execution or document mutation. aKriti visual verification stays separate; general decision research remains experimental.

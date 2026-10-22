@@ -1,5 +1,7 @@
 # Shruti Architecture
 
+> ASR-first planning, 2026-10-22: [shared decision v0](SHARED_DECISION_CONTRACT_V0.md) and [the research map](LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md) add separate observations/policy, not a shared visual/acoustic model. TTS, full-duplex and general decisions remain later.
+
 For continuous listening, barge-in, simultaneous capture/playback, and asynchronous reasoning/tool delegation, see:
 
 - `FULL_DUPLEX_ARCHITECTURE_AND_PLAN.md`
@@ -9,6 +11,8 @@ For continuous listening, barge-in, simultaneous capture/playback, and asynchron
 ## 1. Scope
 
 Shruti begins as a speech-to-text system. TTS, diarization, meeting summaries, and application UX remain separate modules around the recognizer.
+
+[Pocket/Gradium TTS research](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md), [owned CTC alignment](CTC_FORCED_ALIGNMENT_PLAN.md) and [Voxtral streaming research](VOXTRAL_3_STREAMING_RESEARCH.md) are proposed extensions, not dependencies or locked architecture. Alignment uses independently supplied text and owned emissions to propose reviewed source-audio timings; it does not verify content. Zero/Tiny/Small/Core remain ASR-first. TTS, learned turn policies and diarization do not block the fixed streaming baseline.
 
 Shruti does not interpret application intent or edit documents. Those responsibilities remain outside the recognizer:
 
@@ -35,9 +39,10 @@ audio source
   -> acoustic encoder
   -> CTC or later transducer/decoder head
   -> token/grapheme decoding
-  -> timestamps and confidence
-  -> text normalization
-  -> ShrutiTranscript
+  -> timestamps, alternatives and scoped confidence observations
+  -> literal ShrutiTranscript
+  -> optional typed rendering/formatting as a separate derived view
+  -> Bolio / LibreOffice consumers with their own permissions
 ~~~
 
 ## 3. Why these components exist
@@ -141,3 +146,20 @@ A general multimodal decoder must not silently replace acoustic evidence, timest
 Shruti exposes `ShrutiTranscript` events and capability metadata through `SpeechRuntime`. It does not expose internal decoder tensors or model-specific token streams as application contracts.
 
 Bolio may transform committed speech into a request envelope, but downstream actions must reference the committed segment IDs that caused the request. Consequential actions require an application-specific preview and confirmation gate. Fluent intent inference must never be treated as evidence that uncertain speech was recognized correctly.
+
+## 10. Acoustic decisions and shared infrastructure, 2026-10-22
+
+Use the draft shared contract without migrating the minimum transcript object. The owned acoustic verifier consumes bounded permitted audio/features and hypotheses; aKriti independently consumes original crops/geometry. Text-only decisions cannot establish missing phonetic or visual evidence.
+
+```text
+acoustic candidates -> support / sufficiency / uncertainty observation
+                    -> budgeted transcript policy
+                    -> optional wait / replay / review
+                    -> preserved literal commit
+                    -> separate formatting / explicit rewriting
+                    -> product preview, approval, insertion and undo
+```
+
+Share envelope/lifecycle/evaluation/calibration code, not fitted parameters or weights by assumption. Stable display, depth exit, commitment and approval are different states. Forced alignment does not verify words; reranking cannot create an absent correct candidate. Corrections preserve prior history.
+
+A task-specific confidence head is not general zero-shot reasoning. Shared backbones and general Jev-like questions are experimental, with no teacher-output or external-engine exception. Zero -> fixed bounded Tiny -> profiling/INT8 remains first; optional gates cannot block usable dictation.

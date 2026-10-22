@@ -103,7 +103,7 @@ Cap context size, record its permitted source and expire stale vocabulary. User 
 
 Begin with deterministic routing and recorded thresholds. Later compare a compact classifier if it measurably improves routing at the same critical-error risk and resource budget.
 
-Proposed decisions are `keep_candidate`, `retry_audio_span`, `request_more_context`, `defer`, and `needs_human_review`. Inputs include available acoustic scores, alternatives, disagreement, source/normalizer validity and cost budget. Output concise reason codes and source references, not hidden reasoning traces.
+An owned acoustic verifier first emits source-linked candidate support, sufficiency assessments, uncertainty and failures. Product-policy outcomes include `keep_candidate`, `retry_audio_span`, `request_more_context`, `defer` and `needs_human_review`; they are not a universal neural action-label set. The controller separately applies risk, permissions and budget. Record concise source-linked reasons, not hidden reasoning traces.
 
 The kernel cannot recover evidence absent from its inputs. Repeated passes of one checkpoint are correlated. Multiple prompts, restored audio variants or multiple exits are not independent voters merely because they agree. Compare error overlap on labelled examples before claiming complementary evidence.
 
@@ -164,3 +164,36 @@ An open-source model/runtime can coexist with paid applications, support, packag
 Share the abstract pattern of source references, alternatives, decision reasons, calibration identity, budgets and consent. Do not force audio timing and image geometry into one modality schema or assume one neural backbone handles both.
 
 The document-side plan is `../../aKriti/docs/akriti-evidence-and-adaptive-compute-research-plan.md`. aKriti remains general-purpose; Vinti is downstream. Cross-modal agreement is supporting information, not independent proof when sources or models depend on one another.
+
+## 13. Streaming-First Correction and Selective Recovery, 2026-10-20
+
+Read [Selective Refinement, Shared Depth and Diffusion](SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md) and [Resumable Colab Experiments](COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md). These refine the queue without replacing the five research lanes or transcript contract.
+
+1. Zero must progress from tiny-set overfitting to independent unseen-audio evaluation.
+2. Tiny establishes fixed-depth bounded streaming and partial/commit behavior before product-facing shared-weight/auxiliary-loss comparisons.
+3. Profile the ordinary control and isolate INT8; optional offline laboratories do not establish streaming promotion.
+4. Measure candidate coverage, including names/numbers and code switches, before testing selective repair. Fixed-candidate ranking cannot recover an absent correct reading; a bounded acoustic reread is a separate condition.
+5. Audit non-escalated errors and account for gate, context, replay, buffering and cold-model costs. A low escalation fraction is not success by itself.
+6. Consider adaptive depth, masked/diffusion refinement or lower-bit execution only as controlled follow-ups to the measured bottleneck. None is locked architecture or required for the first usable model.
+
+Aurora's topology is consecutive reuse of each unique block with application-specific normalization, not repeated whole-stack traversal. CTC output token fertility does not automatically reduce acoustic encoder frames. Intermediate CTC supervision does not certify exit confidence or independent voters. Vividh-ASR's curriculum results are language/adaptation-specific; hard-first is not a universal from-scratch recipe.
+
+Bound audio/feature retention by permission, horizon and memory budget. Preserve interval/revision provenance, but do not record indefinitely or silently rewrite committed text. If the supporting source is missing or expired, retain ambiguity. aKriti image geometry and Shruti acoustic timing remain separate evidence contracts.
+
+Colab can broaden training capacity beyond the laptop, while local device metrics remain mandatory for deployment. Full-state compatible recovery, a hardware-change branch and weights-only restart are distinct. The new SHR-STREAM-BASE-01, SHR-AURORA-CTRL-01, SHR-INTERCTC-01, SHR-REPAIR-01, SHR-DIFF-01 and SHR-COLAB-RESUME-01 cards are planned and unrun; no new model, checkpoint, framework, dataset or performance result is adopted here.
+
+## 14. Shared Contract and Research Corrections, 2026-10-22
+
+[Shared Local Decision v0](SHARED_DECISION_CONTRACT_V0.md) and [Local Dictation Research](LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md) incorporate the twelve-project assessment and decision-model audits without changing ASR-first sequencing.
+
+Share protocol/runtime bookkeeping and calibration/evaluation tools with aKriti, not acoustic/visual encoders or fitted probabilities. Different heads are the default; sharing requires measured positive transfer.
+
+Retain five lanes: actual compact execution, controlled PTQ/QAT, bounded streaming state, selective acoustic repair with complete costs, and Hindi/Indian-English/Hinglish fidelity. Start with the fixed control and profiled INT8, not custom kernels, extreme bits or a universal model.
+
+SHR-DEC-CONTRACT-01 drafts evidence/candidate/failure fixtures alongside learning. SHR-DEC-CAL-01 tests scoped calibration, absent/contradictory evidence, choice changes, missing correct candidates and language/precision shifts. SHR-JEV-EXP-01 is later general natural-language decision research, not a recognizer requirement or a 20-100M size commitment.
+
+A task-specific head is not general zero-shot understanding. Scores are option-conditional; confidence is not sufficiency; abstention needs labels and evaluation. An ordinal mean is not automatically a risk score. Use separate fit/calibration/sealed groups and report critical risk/coverage, counts, intervals and repair harm. Proposed numerical targets are not validated thresholds.
+
+The proposed Shruti-Hard-HI-EN set uses eligible independently labelled real audio and context available before decoding. It has not been collected/released by this note. Contradictory-context training, selective correction and low-bit methods have prior art; no novelty or moat follows automatically.
+
+All new cards are planned and unrun. aKriti's EXP-046 through EXP-049 evaluate visual decisions separately. No external model, SDK, verifier, teacher output or labels are adopted. Optional Colab remains separately authorized/resumable; local deployment still needs target-device evidence.

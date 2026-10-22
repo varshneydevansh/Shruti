@@ -104,3 +104,44 @@ See [TTS Normalization and Small-Model Research](TTS_NORMALIZATION_AND_SMALL_MOD
 
 These are proposed learning artifacts, not completed lessons. No external implementation or teacher-generated corpus is adopted; open-weight experiments require the ownership/licensing gate.
 
+
+## 6. Resumable Compute and Controlled Refinement Laboratories, 2026-10-20
+
+Use [the Colab workflow](COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md) and [the corrected research sequence](SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md). Colab is an optional place to execute the same owned implementation, not a replacement for understanding it or for measuring local inference.
+
+| Concept | Proposed exercise | Explanation the learner should be able to give |
+|---|---|---|
+| Optimizer dynamics and accumulation | Tiny-loop complete checkpoint versus weights-only restart | Why equal weights can produce a different next update |
+| Randomness, sampling and augmentation | Save acknowledged sample progress and explicit RNG/augmentation state | Why one seed or a prefetched iterator index cannot establish exact continuation |
+| Consistent durable publication | Interrupt an upload and recover a prior complete generation | Why cloud-file existence is not a valid checkpoint contract |
+| Portability versus reproducibility | Declare a parent-linked hardware-change branch | Why another GPU or precision may continue learning without bitwise agreement |
+| Causal streaming | Compare incremental execution with the same-context batch reference | Why completed-file throughput and future-aware normalization cannot prove dictation latency |
+| Parameter tying and logical depth | Compare distinct blocks with consecutive reuse, then separately add intermediate CTC | Why fewer unique parameters does not imply fewer operations or trustworthy exits |
+| Candidate coverage and selective risk | Audit correct candidates and missed non-escalated errors before refinement | Why a reranker cannot recover a missing answer and why confidence needs calibration |
+| Masked/diffusion decoding | After ordinary controls, design one bounded acoustic-refinement comparison | Why parallel token updates can still lose to a simpler CTC path in total cost |
+
+These are future learning artifacts. No recovery test, training, profiling or evaluation was run by adding this map. Keep owned code/data, explicit execution budgets and target-device promotion gates intact.
+
+## 7. Own CTC Alignment, Streaming Decisions and Later TTS, 2026-10-20
+
+These are future learning links, not new prerequisites before the owned ASR baseline. Read [alignment](CTC_FORCED_ALIGNMENT_PLAN.md), [Voxtral](VOXTRAL_3_STREAMING_RESEARCH.md) and [Pocket/Gradium](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md).
+
+| Concept | Owned exercise | Why it belongs here |
+|---|---|---|
+| Recognition versus alignment versus synthesis | Explain audio-to-unknown-text, known-text-to-times and text-to-audio with different inputs | Similar modalities do not imply the same objective or evidence |
+| CTC blanks and repeated units | Hand-construct reachable/unreachable paths including adjacent repeats | Learn topology before changing the recognizer target |
+| Dynamic programming in log space | Implement maximum-path search/traceback on synthetic emissions; contrast path maximum with path sum | Connect recurrence, numerical stability, initialization and explicit failure |
+| FFT/log-Mel and sample geometry | Track window/hop, padding, resampling and encoder stride back to source samples | Feature indices are not timestamps without a transform |
+| Mismatch and calibration | Include incorrect but feasible supplied text and audit accepted proposals | A high conditional score does not verify the words |
+| Streaming commitment | Compare fixed waits with one bounded uncertainty signal before learned policies | Learn when to expose text separately from what the text is |
+| Context and critical risk | Build no/correct/irrelevant/confusable context fixtures with independent labels | A prior must be allowed to lose to acoustic evidence |
+| Causal receptive fields and sequence rate | Count actual future context across layers, convolution and pooling | Local lookahead per layer can accumulate; fewer frames can destroy distinctions |
+| VAD versus turn completion | Label temporary pauses/resumed speech and compare a silence timer | Activity, stable transcript and conversational end are distinct |
+| Continuous acoustic latents | Later reconstruction exercise with an explicit decoder budget | Avoiding discrete codes does not remove compression or reconstruction loss |
+| Sampling objectives | Compare actual evaluations per audio second against a float control | One step per frame is not one operation per utterance |
+| Optional distillation | Count owned teacher/student data lineage and complete training cost | Small student inference is not cheap teacher training |
+| Native execution and playback | Specify buffer ownership, precision, queues, session IDs and cancellation | Complete product latency includes generation and already queued audio |
+
+The report/paper language is not an implementation contract: check actual formulas, branch placement, source scope and model generation. Build one controlled exercise at a time. Ordinary numerical/audio primitives are permitted; outside model code, aligners, generated labels and teacher outputs are not.
+
+ASR remains first. Alignment is an optional follow-up; TTS objectives, voices and native/browser playback are later experiments. Colab can support separately authorized training, not establish local device readiness.

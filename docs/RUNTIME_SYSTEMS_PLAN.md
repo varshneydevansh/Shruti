@@ -97,3 +97,61 @@ Adaptive compute has maximum depth, lookahead and p95 deadline limits. Budget ex
 Measure unique/serialized weights, export duplication, activations, per-pass cache, controller overhead, replay, warm/cold latency and sustained memory. Calibrate each deployed precision/depth combination; confidence can change even when aggregate WER appears unchanged.
 
 Frozen-layer adapter training is a separate memory-management topic. Offloading moves costs to RAM/storage and transfers; it is not compact inference. Begin with an owned small loop and proven gradient flow before investigating training orchestration. No external framework or speech pipeline is selected by this plan.
+
+## 10. Streaming-First Controls and Resumable Colab, 2026-10-20
+
+Read [the corrected selective-refinement queue](SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md) and [the resumable Colab workflow](COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md). Zero's unseen-audio result is followed by a fixed-depth bounded streaming control before product-facing adaptive-depth/diffusion comparisons. Offline learning/profile exercises remain valid but cannot establish live dictation performance.
+
+Colab is optional training/ablation compute, not the laptop's deployment backend. Record actual GPU/VRAM/software, permitted data and per-session/cumulative budgets; use the same repository-owned implementation locally and in the notebook. A successful cloud run does not establish CPU/Mac responsiveness or battery behavior.
+
+The proposed recovery contract saves complete training/data/RNG state at optimizer boundaries and publishes immutable, validated generations with a completion marker. Do not assume Drive atomicity or a sampler pointer's equivalence under worker prefetch. A hardware/precision/batch change is a parent-linked branch, not an invisible exact resume. Weights-only loading is initialization.
+
+Keep an allocation/progress ledger outside rollback-only checkpoint state so recovering an older checkpoint cannot erase already consumed GPU time, storage or cost. Count replayed data and lost updates. A session restart must not reset a cumulative budget.
+
+Selective repair retains only a bounded, permissioned source horizon. Preserve source intervals and revision mappings when token counts change. If evidence expires, report uncertainty rather than extend recording silently. Training checkpoint recovery is not capture recovery or permission to commit text.
+
+Diffusion, adaptive routing, shared-depth exits and packed low-bit kernels remain isolated experiments with maximum work/state/deadline limits. No backend, operator set or neural architecture is selected by this supplement; no job or recovery test has run.
+
+## 11. Pocket/Phonon, Owned Alignment and Voxtral Research, 2026-10-20
+
+Status: planned specifications and experiments only; no runtime implementation or measurements. See [Pocket/Gradium](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md), [owned CTC alignment](CTC_FORCED_ALIGNMENT_PLAN.md) and [Voxtral 3](VOXTRAL_3_STREAMING_RESEARCH.md).
+
+### ASR remains the control
+
+Preserve the fixed bounded Tiny streaming baseline. Do not import a speech engine, aligner, SDK, processor, external codec implementation or teacher outputs. Only individually approved open weights may enter under the existing lock; ordinary tensor/audio primitives remain plumbing.
+
+For streaming experiments, budget retained acoustic context, decoder state, contextual vocabulary, pending alternatives and repair queues separately. Declare maximum lookahead, retries, queue depth and cancellation behavior. Exhaustion must produce an uncertain/alternative result rather than unbounded waiting. User-requested recording/history storage has a separate retention/quota contract; bounded model state does not mean all application storage is constant.
+
+Instrument capture, feature/chunk readiness, compute, queueing, first partial, stable commit and end-of-turn independently. Configured target delay is not end-to-end latency. A wait decision, CTC blank, VAD result and conversational completion are different states. Model-frame cadence is represented audio duration, not time spent computing it.
+
+Context updates need version, scope, provenance, invalidation and size/work limits. A document may suggest words but cannot authorize replacement of unsupported acoustic evidence. Keep a context-free control and log context-induced changes.
+
+### Optional known-text alignment
+
+Use the owned checkpoint/frontend/vocabulary and independently supplied text. Keep alignment artifacts separate from the live transcript schema. Preserve frame-to-original-sample transforms through resampling, padding, encoder stride and crop origins. Offline full-context alignment is not streaming evidence or proof that supplied words were spoken.
+
+Rolling score rows do not eliminate backpointer, emission or acoustic-activation memory. Measure bounded clips before proposing chunking/recomputed traceback. Cache keys include source audio/text, checkpoint, frontend, vocabulary/blank, context and configuration. Invalidate derived segments on any relevant revision; cached timings cannot bypass review or eligibility.
+
+### Future synthesis and playback
+
+Budget text/normalization, acoustic backbone, sampler evaluations, audio decoder, precision, caches, output buffers and playback together. A tiny downloadable checkpoint is not a complete resident-memory result. TTS latent cadence must not redefine ASR chunking.
+
+Own session IDs, cache reset/disposal and bounded output queues. Cancelling synthesis and cancelling already queued playback are distinct operations. Drop stale-session audio and measure actual stop latency. Backend parity needs declared numerical/quality tolerances rather than identical random noise across Python/native paths.
+
+Reuse the existing resumable Colab workflow only after an authorized experiment has actual device fit and data/voice cloud permissions. An inference/EMA export is not a full-state training resume. No model, voice, codec or compute approval is created by this supplement.
+
+## 12. Typed Decision Runtime and Capability Evidence, 2026-10-22
+
+[Shared Local Decision v0](SHARED_DECISION_CONTRACT_V0.md) is design only; no shared neural model, schema implementation or backend is selected.
+
+Keep acoustic and aKriti visual adapters separate. Share envelope/lifecycle/evaluation utilities where useful. Start with deterministic/small task heads, not a 0.8B language model per audio chunk.
+
+Capability metadata distinguishes unknown, publisher/metadata-inferred, runtime-loaded and independently evaluated support. Declare native streaming, final-file recognition, display preview, timestamps, language quality and backend/precision separately.
+
+Cache keys bind source/session/horizon, ordered options/task, frontend/decoder/model/precision, context, calibration and privacy scope. Prediction and policy caches differ. Repeated-state benchmarks do not establish fresh-audio speed. Bound cache/queue/retry/lookahead work and reject stale/cancelled/deleted-source results.
+
+Measure feature/candidate generation, head, criticality detector, any general model, replay/state rebuild, merge and insertion. Extra resident models and scratch/startup peaks remain costs when escalation is rare. Budget exhaustion does not authorize cloud fallback or extended recording.
+
+Profile an owned local control before custom kernels. Record actual CPU/Mac/backend and memory scopes; a publisher's low-memory training example does not prove RTX 2060 fit. Authorized Colab retains complete-state resume and cumulative-budget requirements, never replacing local deployment evidence.
+
+General question/ordinal models, shared weights and distilled low-bit students remain later experiments. Calibration is task/domain/precision scoped, not one universal temperature. No download, training, kernel or benchmark is delivered here.

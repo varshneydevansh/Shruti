@@ -115,3 +115,22 @@ Critical example: a phrase denoting 125000 must not acquire a currency solely be
 Keep partial/committed state distinct from interpretation certainty. A later typed correction is a new history event, not a silent mutation of the source transcript. Repeated model agreement is not independent evidence.
 
 Raw audio may have been deleted according to the retention policy. A surviving hash/reference must then record that evidence is unavailable for replay, rather than pretending a verifier reread it. Training eligibility stays false by default and is separate from permission to retain or display a correction.
+
+## Decision observations and transformation profile, 2026-10-22
+
+Status: proposed companion design; the minimum `0.1` object remains unchanged. [Shared Local Decision v0](SHARED_DECISION_CONTRACT_V0.md) is not an implemented serializer or migration.
+
+A future versioned adapter binds observations to exact audio/segment revision, original-sample interval and conversion map, ordered candidate hash, frontend/decoder/precision, context scope, calibration and evidence availability. No undocumented required field is added to existing consumers.
+
+The illustrative legacy confidence field is not automatically a correctness probability. Empty calibration metadata is not calibrated evidence. Source availability, sufficiency, normalized scores, policy abstention and human confirmation are distinct.
+
+| Operation | Requirement |
+|---|---|
+| Stable display | Runtime/UI assessment, not a new guaranteed `0.1` state or commitment |
+| Recognition repair | Acoustic support, alternatives and explicit before/after revision; new candidates require actual source reread |
+| Formatting | Separate punctuation/casing view with version; evaluate meaning changes |
+| Spoken-to-written rendering | Exact value/unit, permitted forms and source spans; no unsupported inferred currency |
+| Rewriting | Explicit requested mode, not silent transcription |
+| Insertion/action | Exact used view/revision plus separate target, permission, preview and undo policy |
+
+A commit/wait/replay outcome is not acoustic truth or document permission. Committed IDs remain stable; later corrections preserve prior model text. Deleted/expired/withheld audio is explicitly unavailable, not claimed as replayed from a hash. Corrections/logs stay non-training-eligible without separate consent/curation.

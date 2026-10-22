@@ -4,13 +4,15 @@
 **Status:** Planned learning and research only; no TTS implementation, approved model, training run or measured result.  
 **Priority:** Speech recognition remains first. This is a separate later capability, not a replacement for the Zero/Tiny/Small/Core ASR plans.
 
+**2026-10-20 overlay:** [Pocket TTS and Gradium Phonon](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md) adds compact synthesis and native-runtime references. [Owned CTC alignment](CTC_FORCED_ALIGNMENT_PLAN.md) specifies a later data-preparation path. [Voxtral 3](VOXTRAL_3_STREAMING_RESEARCH.md) sharpens streaming/context/turn experiments while leaving TTS later. None is an approved artifact or locked architecture.
+
 ## 1. Purpose and boundaries
 
 Investigate an owned, local text-to-speech path for future LibreOffice read-aloud and Bolio playback. Start with faithful pronunciation and intelligibility, not emotion imitation, voice cloning, a universal multilingual model or a full-duplex assistant.
 
 Shruti owns speech models, normalization contracts, timing and runtime behavior. Bolio is the cross-device consuming application. aKriti can provide verified document text through an explicit adapter; its document reading, evidence and action authority remain separate.
 
-The external-artifact lock in [Ownership and Licensing](OWNERSHIP_AND_LICENSING.md) applies unchanged. Do not import Ahenk/EMA source, processors, inference pipelines, external teacher audio, generated labels or verifier decisions. License-compatible open weights require a separately approved experiment and exact manifest lineage. An open license is not automatic permission to adopt an artifact under our project policy.
+The external-artifact lock in [Ownership and Licensing](OWNERSHIP_AND_LICENSING.md) applies unchanged. Do not import Ahenk/EMA, Pocket TTS, Gradium or Voxtral model code, processors, aligners, pipelines, external voice assets, teacher audio, generated labels or verifier decisions. Model, voice and codec weights each need a separately approved experiment and exact manifest lineage. An open license is not automatic approval of an artifact or its companion components.
 
 Architecture ideas may be independently implemented. Any later internal distillation material must come from an owned Shruti teacher under the approved data/weight contracts, not from repackaging a reference model's outputs as a dataset.
 
@@ -111,7 +113,7 @@ Begin with a simple single-language, single-consented or appropriately licensed 
 
 The reference sampler iterates and can evaluate conditioned/unconditioned inputs for guidance. A small parameter count does not remove repeated compute. Fewer steps, lower precision and reduced output sample rate are separate experiments; none is a free quality-preserving optimization.
 
-For the RTX 2060 6 GB, a small-model exercise is a plausible investigation, not a promised training configuration. Use short clips and bounded batches only after profiling; account for gradients, optimizer state, decoder, activations and framework allocations. Do not infer feasibility from model-file size alone.
+For the RTX 2060 6 GB, a small-model exercise is a plausible investigation, not a promised training configuration. Use short clips and bounded batches only after profiling; count gradients, optimizer state, decoder, activations and allocations. Pocket's recipe-specific consumer example is around 16 GB, not evidence of 6 GB fit. Colab is optional if the actually assigned device fits; reuse [the resumable workflow](COLAB_RESUMABLE_EXPERIMENT_WORKFLOW.md) after separate authorization. Model-file size does not establish training feasibility.
 
 ## 6. Chronological development and learning gates
 
@@ -122,12 +124,13 @@ These are future milestones, not calendar commitments or authorization to execut
 | T0: preserve ASR priority | Continue PCM/features/CTC foundations; specify a small pronunciation exercise separately | Explain ASR versus TTS, waveform units and source-preserving normalization |
 | T1: normalization only | Own a typed number/date/unit parser and spoken-form fixtures for one locale | Reproducible rule/lexicon version and independent expected outputs |
 | T2: evaluation design | Freeze seen/unseen texts, speakers/voices where applicable and critical entity cases | Intelligibility, meaning, naturalness and runtime scoring plan |
+| T2a: optional owned alignment | After the owned ASR unseen-audio gate, align independently supplied eligible text using owned CTC emissions | Reviewed source-sample timing proposals, mismatch false-accept report and split-safe manifest; no automatic transcript verification |
 | T3: small synthesis learning | Owned acoustic/decoder exercise; approved open-weight initialization only if separately authorized | Declared checkpoint lineage, limits and a float control |
 | T4: compact execution | Profile first; isolate steps, guidance, precision and chunking changes | Quality versus first-audio/RTF/peak-memory report |
 | T5: native/browser packaging | Owned frontend/runtime boundary with ordinary numerical/audio primitives | CPU/WASM or GPU backend parity and explicit offline/download policy |
 | T6: consuming products | Bolio playback and optional LibreOffice read-aloud | Cancellation, source highlighting, accessibility and user control |
 
-The ASR family sizes and phase gates remain unchanged. A future TTS variant needs its own manifest and measured budget; the reference model's 8.6M size is not a new Shruti Tiny requirement.
+The ASR family sizes and phase gates remain unchanged. A future TTS variant needs its own manifest and measured budget; Ahenk/Pocket/Phonon sizes are not new Shruti Tiny requirements. Continuous latents, flow/drifting objectives and optional teacher/student distillation are comparisons against a float control, not locked architecture or a mandatory teacher prerequisite. T2a must not block Tiny's streaming baseline.
 
 ## 7. Planned bounded experiment cards
 
@@ -138,7 +141,9 @@ The ASR family sizes and phase gates remain unchanged. A future TTS variant need
 | TTS-SYN-01 | Does a small owned or explicitly approved initialized model generalize beyond the learning clips? | Fixed held-out texts/audio, float control and separately authorized compute/data budget |
 | TTS-RUN-01 | Which single runtime change improves the quality/latency/memory tradeoff? | Freeze texts/checkpoint/device; vary steps, guidance or precision separately |
 
-All cards are planned and unrun. An owned ASR round-trip can be a diagnostic measurement later, not a source of training labels, a sole judge of truth or an external verifier dependency.
+All cards are planned and unrun. An owned ASR round-trip is a later diagnostic, not a source of training transcripts, sole truth judge or external verifier dependency. Known-text alignment produces separate derived timing proposals over eligible supplied text; segments need independent review and explicit eligibility before later training use.
+
+TTS-LATENT-01, TTS-OBJECTIVE-01 and TTS-DISTILL-01 are specified in [the Pocket/Phonon overlay](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md). ALIGN-CTC-01/02/03 are in [the alignment plan](CTC_FORCED_ALIGNMENT_PLAN.md). No card authorizes downloads or compute.
 
 ## 8. Evaluation and promotion requirements
 
