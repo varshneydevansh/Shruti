@@ -1,5 +1,7 @@
 # Shruti
 
+> 2026-11-05 research addendum: [Blueprint, November 2026](docs/BLUEPRINT_2026_11.md). A good open streaming Hindi model now exists (Nemotron-3.5, OpenMDW). Shruti's contribution moves to the per-word script renderer, dual-script vocabulary, selective second pass and a lattice-not-audio store. The public name must change (udgamlabs/shruti collision). Planned and unrun; ownership amendment pending.
+
 Shruti is a local-first speech-to-text model family, runtime, and learning project.
 
 The first objective is speech recognition. Text-to-speech, speaker diarization, meeting intelligence, and voice-driven actions are separate later capability lanes.

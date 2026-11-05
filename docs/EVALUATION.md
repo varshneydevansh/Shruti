@@ -205,3 +205,37 @@ Plans: [shared contract](SHARED_DECISION_CONTRACT_V0.md), [dictation research](L
 - Bolio needs focus/destination safety, cancellation, single insertion, permissions, recovery, deletion/privacy and actual LibreOffice application/undo evidence.
 
 Shruti-Hard-HI-EN is a proposed eligible human-labelled real benchmark, not a released dataset. Small pilots test mechanics. Percentage/ECE/near-zero-error targets are provisional; no universal accuracy, risk guarantee, moat or device support is established.
+
+
+## 15. Public Hindi Anchors and Script-Agnostic Scoring, 2026-11-05
+
+Planned, not run. From `BLUEPRINT_2026_11.md`.
+
+**Public anchors:**
+- Hugging Face Open ASR Leaderboard, Hindi track (Monsoon test set, OIWER via `pip install voi_oiwer`)
+- MUCS 2021 Hindi-English
+- Vaani
+- IndicVoices
+- FLEURS-hi
+
+Report baselines at the **latency actually used**. Example: Nemotron-3.5 streaming is 6.8 WER at 1.12 s chunks but 8–11 at dictation latency.
+
+**Script-agnostic metrics:**
+- OIWER
+- SN-WER (arXiv 2606.02548)
+
+These sit beside verbatim CER/WER so that Devanagari vs Roman rendering choices are not scored as recognition errors.
+
+**Renderer metrics:**
+- per-word script agreement with the user's choice;
+- corrections needed per 100 words;
+- generalisation of one correction to unseen words (simulated users on Dakshina);
+- script flicker rate during streaming.
+
+**Schwa:** deletion accuracy on held-out Hindi words (reference: ~98% in Arora 2020).
+
+**Lattice privacy:**
+- Train a speaker-ID attacker on transcript, pruned lattice and posteriors.
+- The lattice passes only within 5 points of the transcript-only attack.
+
+**Quantisation:** Hindi vs English WER delta under int4. Kill uniform int4 if Hindi degrades more than 2× English.

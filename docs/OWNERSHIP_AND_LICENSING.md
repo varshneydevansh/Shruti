@@ -56,3 +56,18 @@ Every checkpoint records:
 - evaluation report;
 - runtime packages;
 - intended use and exclusions.
+
+
+## Pending amendment proposal, 2026-11-05
+
+Not accepted. Recorded for Devansh's decision.
+
+**Proposed rule.** Permissively licensed open weights (Apache-2.0, MIT, BSD, OpenMDW-1.1) may be used as bases or teachers. Every artifact records its licence in the manifest and passes a per-artifact licence check, because ports and conversions can carry different terms.
+
+**Owned work under the rule:** data, evaluation sets, `lipi-core`, verifiers, renderers and fine-tunes.
+
+**Why it is proposed:**
+- Every strong small Indic model found was built on someone else's base.
+- The best open Hinglish teacher (Nemotron-3.5-Transcribe, MUCS WER 19.28) and the streaming baseline (Nemotron-3.5-ASR-Streaming 0.6B) are OpenMDW-1.1.
+
+**Until accepted:** these models are evaluation baselines only. See `BLUEPRINT_2026_11.md` §5.
