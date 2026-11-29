@@ -3,6 +3,8 @@
 Recorded: 2026-11-05.
 Status: research blueprint, planned and unrun. No model, accuracy, latency, privacy or novelty result is established here.
 
+> **2026-11-10:** §7 corrects several claims below. Where they differ, §7 and the master spec (aKriti repo, `docs/master-spec-2026-11.md` §3) win.
+
 The full cross-project blueprint lives in the aKriti repo at `docs/akriti-vinti-shruti-blueprint-2026-11.md`. Cited evidence is local in `~/aKriti/LOCAL_DOCS/claude-finalization-2026-11-01/evidence/` (`research-shruti-validation.md`, `research-shruti-clever-engineering.md`, `redteam-2026-11-05.md`).
 
 ## 1. The shared pattern
@@ -83,3 +85,129 @@ NVIDIA Nemotron-Labs Dory 1.0 (4B, text-only, English, OpenMDW) is a strong open
 It is not usable directly here. It supports the hypothesis in `RECURSIVE_AND_LOW_BIT_ASR_RESEARCH_PLAN.md`: the phone runs fewer loops and the laptop more; uncertain spans get more loops as the second pass.
 
 Kill test: at matched parameters, 2 loops do not reach a 2×-wider non-looped model's WER.
+
+## 7. Corrections and additions, 2026-11-10
+
+From `sweep-shruti-references.md`, `research-shruti-tts-s2s.md` and `research-compute-efficiency.md` in the aKriti evidence folder. Planned and unrun.
+
+### 7.1 Claims above that are now wrong or weaker
+
+| Claim | Correction |
+|---|---|
+| §2: Kokoro and Piper are the only on-device Hindi TTS | Open Hindi models of about 22M and 100–110M exist (for example `saryps-labs/pocket-tts-hindi`). Open ground: Roman and mixed-script input, numbers, legal text, sizes under about 30M. |
+| §2: no open Indic full-duplex model | A Hindi Moshi-based model has open weights (unverified). The cascade stays, because its text middle can be audited. |
+| §2: udgamlabs/shruti is 6 languages | Now 22, with sherpa-onnx builds. |
+| §2: the Hinglish teacher is 30B | It is 34B and needs data-centre hardware. Not usable on a Mac or Colab. |
+| §4 item 4: the lattice feeds RL data | Without audio it cannot train the acoustic model. The "2 KB vs 120 KB" comparison was too kind to the lattice. |
+| §4 item 5: GRPO passes on fewer teacher errors | Shown only for Whisper-type students. No streaming-transducer result. |
+| §4 item 1: vocabulary biasing is simply adopted | In sherpa-onnx it needs beam search, which revises text already shown. |
+| IndicFDB as the speech-to-speech benchmark | Not usable yet: the public repo lacks the full data and a licence. |
+| Indic-Speak as a teacher | Its licence is share-alike for distilled derivatives. |
+
+The ChatGPT deep-research reports assume the older from-scratch plan and mostly lack resolvable links. They are background, not evidence.
+
+### 7.2 Week-one measurements (they decide the base model)
+
+1. Nemotron streaming on Hinglish: error rate, and which script it writes English words in.
+2. The same on 30 minutes of Devansh's own dictation.
+3. Hindi error at dictation latency.
+4. Hindi versus English loss at 4-bit.
+
+Kill rule: if Hinglish error on MUCS is above 30% and the community Hinglish fine-tune is no better, the base changes before renderer work.
+
+### 7.3 Engine additions
+
+- **Three text states:** tentative, settling, committed. Committed text is never revised.
+- **Decoy tests** for the vocabulary: adding "Vinti" must not damage "twenty".
+- **Lattice oracle coverage** is tested before lattice privacy. Under 90% kills the lattice design.
+- **Script-decision margin** is a second trigger for the second pass.
+- **Typed number rendering:** lakh/crore, dates, money, sections, reversible.
+- **Conformal risk control** gives accepted spans a stated error rate.
+
+### 7.4 What no product has
+
+Wispr Flow is the only product with a documented Hinglish mode: all-Roman, chosen by hand, one language per dictation.
+
+1. Script chosen per word, re-renderable afterwards.
+2. One vocabulary entry for both scripts.
+3. Reversible lakh/crore rendering.
+
+### 7.5 Text-to-speech and speech-to-speech
+
+**The front end is the product.** A hobby project moved one Hindi model from 1.00 to 4.75 out of 5 on Roman input with transliteration and a timing fix alone.
+
+Build order:
+1. Speak-then-recognise harness.
+2. Front end from `lipi-core`: normalisation, numbers, schwa, Roman to sounds.
+3. v0 with no training: the renderer run backwards in front of an existing open Hindi voice.
+4. Slot-exact read-back of numbers and dates.
+5. Own model later: Kyutai's Pocket TTS recipe, about 100M then shrunk toward 18M. Needs NVIDIA; roughly $170–260 per teacher run.
+
+Four small things not found in the search:
+1. One personal transducer for spelling and pronunciation.
+2. A round-trip property test of the front end.
+3. An entity admission test: speak a new entry, recognise it, repair it.
+4. Slot-exact verification of spoken numbers and dates.
+
+Speech-to-speech:
+- A cascade, at an estimated 0.6–0.85 s on a Mac and about 1 s on a phone.
+- Court and hospital answers come from templates.
+- Interpretation is consecutive, through IndicTrans2-distilled.
+
+### 7.6 Compute
+
+- **Mac (base M4, 24 GB):** inference, and models up to about 20M on a few hundred hours.
+- **Colab:** 200 units a month, about 100–120 L4 hours.
+- **Paid NVIDIA:** only the voice model from scratch.
+
+## 8. Second round of corrections, 2026-11-11
+
+From ten further reports; see master spec v2 (aKriti repo, `docs/master-spec-2026-11.md` §3–§4, §7.3, §12). Planned and unrun unless marked.
+
+### 8.1 Principle
+
+Dictation is a keyboard whose keystrokes are uncertain, like a Chinese or Japanese input method with uncertain input. The target is the user's **correction effort**, not the error rate. For each stretch of speech Shruti picks the cheapest action: write it, show a visible gap, ask again, listen again, or wait.
+
+### 8.2 Corrections to §7
+
+| §7 claim | Correction |
+|---|---|
+| Nobody has published Hinglish numbers for the base | A community repo reports 56% word error with Hindi pinned and 42% on automatic, on 1,036 clips. With Hindi pinned, 0% of output words are Roman; the references have 40%. Base outputs inferred; not the standard benchmark. |
+| Kill rule: Hinglish error above 30% | Judge on a script-neutral error rate first. Raw error fails on script alone. |
+| Second pass from one model | Each lookahead is a separate exported model. A second pass needs a second model loaded and a learned trigger. Demoted. |
+| GRPO for Shruti Tiny | For Hindi it made error slightly worse (27.0 → 28.3) and the student was not a streaming model. An experiment only. |
+| Supertonic 3 as a Hindi voice | Excluded: its licence bars use "for administration of justice". |
+| Round-trip test returns the input | Only through the vocabulary; 91 of 130 test words have several spellings. |
+| The Hinglish teacher needs a data centre | It lists a single 48 GB or 80 GB GPU. |
+
+### 8.3 Engine additions
+
+- **Correction cost** as the measure, the trigger and a possible reward.
+- **Type to fix, across scripts:** typing `va` finds वार्ष्णेय among the considered words. Shruti as a system input method.
+- **Checks already in Indian life:** PAN, GSTIN, PIN codes, weekday against date, figures against words.
+- **Numbers:** a mod-97 check, and read-back in words plus digits in Hindi and English. Of 4,950 pairs from 0 to 99, 117 sound close; the two digit codes together separate all of them (computed from a hand-made sound table).
+- **Honest confidence:** per-word quality scores recalibrated like DNA sequencers, kept honest by random spot-checks of uncorrected words.
+- **From stenography:** a visible gap with raw sounds when unsure; word lists scoped to one case.
+- **Repair:** ask only for the doubtful word; Hindi spell mode "क से कमल".
+- **Second author:** late fixes arrive as tracked changes.
+
+### 8.4 Three warnings
+
+1. Highlighting doubtful words did not speed correction in a 2001 study.
+2. People miss about half of errors when they only listen.
+3. An uncorrected word is not proof it was right.
+
+### 8.5 First measurements
+
+1. Script-neutral error of the base on your own audio.
+2. Whether the right word is among the alternatives. Type-to-fix, scoped vocabulary and the lattice store all depend on it.
+3. The share of Hindi errors that are vowel length.
+
+## 9. Third round of updates, 2026-11-29 (Bidirectional Full-Duplex & Open-Weights Restoration)
+
+Supersedes §5 item 7 ("Native full duplex: not planned") and the strict no-borrowed-weights ban in `lipi` ADR-0004.
+
+- **Native full-duplex is back on the roadmap (Haru-4B architecture):** `higurashi-ai/Haru-4B` (Apache-2.0, Nov 2026) proves native bidirectional speech on local Apple Silicon at **~65 ms end-to-end latency** using 24 kHz continuous 64-dim audio latents at **7.5 Hz** (~133 ms/frame), element-wise summed user/model/text streams (3× shorter context), and a **1-step MeanFlow MLP audio head** (no 8-step RVQ loop).
+- **Indic adaptation path:** Post-train / LoRA a Haru-4B-class backbone on Hindi, Hinglish, and Indic conversational dialogues using open separation tools (`FastDialogueSidon`) to turn real single-channel recordings into aligned 2-channel duplex pairs, plus zero-shot voice conditioning from a 3 s–3 min reference clip.
+- **Multi-tier compute scaling:** Replicate the same 7.5 Hz continuous-latent + 1-step MeanFlow head on a smaller 0.5B–1B backbone for Shruti's low-compute edge tier (phones, LibreOffice, DOKEY), while keeping 24 kHz audio as the standard for TTS and full-duplex.
+- **Open weights decided later by bake-off:** Exact checkpoints remain pluggable behind `ShrutiTranscript` and our runtime interfaces until measured on our Hinglish/Indic evaluation harness.
