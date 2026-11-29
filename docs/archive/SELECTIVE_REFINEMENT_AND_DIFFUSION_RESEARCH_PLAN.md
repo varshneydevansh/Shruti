@@ -133,3 +133,11 @@ Proposed SHR-VOX-CONTEXT-01, SHR-VOX-COMMIT-01, SHR-VOX-RATE-01, SHR-VOX-TURN-01
 Compare fixed-delay, uncertainty-only and uncertainty-plus-type-risk policies at matched budgets. Include missing-candidate recovery, incorrect risk labels, no/correct/irrelevant/confusable context, and accepted-case audits. Context or same-model agreement cannot verify acoustic content. Declare maximum lookahead/retries/queue depth and preserve alternatives or abstain when budgets expire.
 
 Known-text [CTC alignment](CTC_FORCED_ALIGNMENT_PLAN.md) produces separately reviewed timing proposals, not trusted recognition labels or a live commitment oracle. [Pocket/Gradium synthesis](POCKET_TTS_AND_GRADIUM_PHONON_RESEARCH.md) stays later than ASR. Neither path authorizes external teachers, aligners, models, training material or compute runs.
+
+## Memory-Lifetime Overlay, 2026-10-23
+
+[The memory-lifetime research plan](HATCHZIP_INSPIRED_MEMORY_LIFETIME_RESEARCH.md) extends compact execution, bounded state and selective repair within the same five lanes. It does not change ASR-first ordering or select a codec, kernel, attention mechanism or new model.
+
+ASR-MEM-02 formalizes buffer reuse after profiling, separate from ASR-MEM-01's INT8 control. SHR-LIFE-PACK-01 tests fixed-representation expansion/packed execution only for a measured bottleneck. SHR-LIFE-REPAIR-01 extends SHR-REPAIR-01 with dependency-aware bounded retention and explicit expired/unavailable outcomes; it must audit lost opportunities and confident non-escalated errors.
+
+Preserve original-source permission and sample/revision identity. A summary cache is not arbitrary acoustic replay, and transcript commitment does not authorize deletion of requested recording data. Keep session recovery, in-memory reuse and resumable training checkpoints separate. Diffusion, custom kernels, learned routing, TTS and general decision models remain optional later work. All new controls are planned and unrun.

@@ -206,6 +206,22 @@ Plans: [shared contract](SHARED_DECISION_CONTRACT_V0.md), [dictation research](L
 
 Shruti-Hard-HI-EN is a proposed eligible human-labelled real benchmark, not a released dataset. Small pilots test mechanics. Percentage/ECE/near-zero-error targets are provisional; no universal accuracy, risk guarantee, moat or device support is established.
 
+## 14. Memory Lifetime and Evidence Retention, 2026-10-23
+
+Plan: [Memory Lifetime and Packed Execution](HATCHZIP_INSPIRED_MEMORY_LIFETIME_RESEARCH.md). ASR-MEM-02, SHR-LIFE-PACK-01 and SHR-LIFE-REPAIR-01 are planned and unrun; keep a fixed causal streaming reference for live claims.
+
+| Treatment | Required isolated comparison |
+|---|---|
+| Buffer reuse | Same checkpoint/precision/context/decoder; frame/emission parity within declared tolerances, transcript and reset behavior, startup/steady memory and p95 latency |
+| Packed execution | Same quantized weights/scales/shapes; expansion, operator precision, scratch/lookup cost and complete recognition/time/memory results |
+| Retention policy | Same reader/gate/repair; evidence horizons, lost correction opportunities, false corrections, expired/unavailable states and non-escalated critical errors |
+
+Include chunk-boundary phonemes, later disambiguation, numbers/names, Hindi/English/Hinglish switches, silence/noise, overload, cancellation and session reset. Reference labels cannot be visible to the online policy. Cached or committed text is not independently verified acoustic truth.
+
+Measure peak simultaneous live allocations and actual process/accelerator scopes without double-counting shared memory. Record queue/retention/rebuild costs, initialization peaks and sampler limitations. Allocator-reserved memory may outlive tensor references; a smaller live-tensor estimate alone is not lower RSS.
+
+Keep inference eviction, requested recording storage, durable capture recovery and complete training resume separate. Missing source must not silently trigger recording extension, cloud fallback or fabricated correction. A claimed memory win requires predeclared accuracy/critical-error/latency margins and a second independent acoustic slice; no experiment or safety guarantee is delivered by these cases.
+
 
 ## 15. Public Hindi Anchors and Script-Agnostic Scoring, 2026-11-05
 

@@ -167,3 +167,13 @@ Record whether weights are expanded at load, reconstructed per layer/tile or con
 The [selective-refinement plan](SELECTIVE_REFINEMENT_AND_DIFFUSION_RESEARCH_PLAN.md) adds candidate-coverage, non-escalated-error and bounded-source-retention gates. Diffusion and extreme precision remain optional hypotheses, not architecture requirements or substitutes for profiling. Checkpoint memory during training, inference working memory and durable checkpoint size remain different quantities.
 
 All status/results remain planned/unrun unless a separately authorized run produces an attributable report. This supplement starts no training, download, export, benchmark or recovery test.
+
+## 11. ASR-MEM-02 Definition and Optional Lifetime Follow-ups, 2026-10-23
+
+[Memory Lifetime and Bounded Repair Research](HATCHZIP_INSPIRED_MEMORY_LIFETIME_RESEARCH.md) now specifies the buffer-reuse follow-up already proposed in M3. ASR-MEM-01 still changes only floating-point versus supported INT8 representation; do not mix lifetime, chunk, decoder or QAT changes into that result.
+
+ASR-MEM-02 freezes checkpoint, precision, frontend, causal/chunk policy and decoder, then changes one measured copy or temporary lifetime. Preserve required overlap/history and wait for the last asynchronous consumer before reuse. Incremental feature caching is a separate subtrial with causal frame/offset parity checks.
+
+SHR-LIFE-PACK-01 is a later fixed-representation expansion/packed-operator comparison, not permission to change bit width simultaneously. SHR-LIFE-REPAIR-01 uses existing repair controls to measure retained evidence versus correction opportunity; source expiry must be explicit.
+
+Report actual peak simultaneous allocations, not the sum of unrelated stage peaks. Memory retained by allocators, expanded weights, scratch/tables, source buffers, state and queues all count. Bounded inference RAM is distinct from user-requested recording storage. All follow-ups require separate authorization and remain planned/unrun; no baseline fit or execution result is implied.
