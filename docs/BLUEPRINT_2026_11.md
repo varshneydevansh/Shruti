@@ -203,11 +203,14 @@ Dictation is a keyboard whose keystrokes are uncertain, like a Chinese or Japane
 2. Whether the right word is among the alternatives. Type-to-fix, scoped vocabulary and the lattice store all depend on it.
 3. The share of Hindi errors that are vowel length.
 
-## 9. Third round of updates, 2026-11-29 (Bidirectional Full-Duplex & Open-Weights Restoration)
+## 9. Third round of updates, 2026-11-29 – 2026-11-30 (Bidirectional Full-Duplex, Dual-Brain Execution & Edge Efficiency)
 
 Supersedes §5 item 7 ("Native full duplex: not planned") and the strict no-borrowed-weights ban in `lipi` ADR-0004.
 
 - **Native full-duplex is back on the roadmap (Haru-4B architecture):** `higurashi-ai/Haru-4B` (Apache-2.0, Nov 2026) proves native bidirectional speech on local Apple Silicon at **~65 ms end-to-end latency** using 24 kHz continuous 64-dim audio latents at **7.5 Hz** (~133 ms/frame), element-wise summed user/model/text streams (3× shorter context), and a **1-step MeanFlow MLP audio head** (no 8-step RVQ loop).
+- **Dual-brain foreground/background architecture (inspired by Qwen-Audio-3.1-Live, built on open weights):** Rather than using a closed cloud voice API, Shruti adopts the same concurrent split: the **foreground voice model** (Haru-4B 7.5 Hz) handles live turn-taking, barge-in, and natural responses while a **configurable background reasoning model** (Kriti / Vinti / DOKEY) runs slow multi-step planning, document lookups, and tool calls—exposing both *Client Mode* (caller app owns workflow state and feeds results back) and *Responses Mode* (Shruti directly dispatches background Kriti tasks and weaves progress updates into speech).
 - **Indic adaptation path:** Post-train / LoRA a Haru-4B-class backbone on Hindi, Hinglish, and Indic conversational dialogues using open separation tools (`FastDialogueSidon`) to turn real single-channel recordings into aligned 2-channel duplex pairs, plus zero-shot voice conditioning from a 3 s–3 min reference clip.
+- **10KILOMIND edge memory-bandwidth levers (Nov 2026):** Edge inference is RAM-bandwidth bound. Adopt **8-bit per-head KV cache** (4× less KV traffic at ~0.03 ppl cost), **precomputed system-prompt KV cache** for zero-lag start, and **vocabulary output-head pruning** (~39% fewer output-layer reads when restricted to Indic/English + control tokens).
+- **Cartesia H-Net dynamic byte/audio chunking (Oct 2026):** 2-stage byte H-Net (3.67B) matched an 11T-token BPE model in ~1T tokens (>10× efficiency) with **Hindi as the #1 compression gain over BPE** and extends to audio chunking—tracked as a future tokenizer-free research path alongside aksharas.
 - **Multi-tier compute scaling:** Replicate the same 7.5 Hz continuous-latent + 1-step MeanFlow head on a smaller 0.5B–1B backbone for Shruti's low-compute edge tier (phones, LibreOffice, DOKEY), while keeping 24 kHz audio as the standard for TTS and full-duplex.
 - **Open weights decided later by bake-off:** Exact checkpoints remain pluggable behind `ShrutiTranscript` and our runtime interfaces until measured on our Hinglish/Indic evaluation harness.
