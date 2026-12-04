@@ -229,3 +229,22 @@ Record dataset/checkpoint/runtime hashes, CPU threads, actual Mac chip/RAM, powe
 Do not sum overlapping unified-memory reports. CPU utilization is not a joule measurement. Parameter efficiency, compute efficiency and confidence quality are separately reported outcomes.
 
 Research classifications: Oruk is `watch`; LARM, latent/group recursion and early exits are `prototype principles after baseline`; low-bit speech references are `controlled compression hypotheses`; external systems remain `do-not-depend`. None changes the Zero -> Tiny -> Small -> Core progression.
+
+
+## 10. External reference, 2026-11-05: looped elastic depth at scale
+
+NVIDIA Nemotron-Labs Dory 1.0 (4B, text-only, English plus code, OpenMDW-1.1, Oct 2026) is a strong open example of this plan's idea:
+- **Layout:** 8 input layers, then a shared 20-layer block looped 1–4 times from one checkpoint, then 8 output layers.
+- **Input reinjection:** the input is fed back in at every loop.
+- **Cache:** KV is kept for the last loop only, so memory does not grow with loops.
+- **Gains:** largest from 1→2 loops.
+
+Lessons for Shruti's experiment cards:
+- train with randomised loop counts so every count works;
+- reinject the input each loop;
+- keep streaming-cache memory independent of loop count;
+- expect diminishing returns after 2 loops.
+
+**Kill test:** at matched parameter count, 2 loops do not reach a 2×-wider non-looped model's WER.
+
+Not a dependency and not evidence for speech. Earlier anchors: Universal Transformers (2018), Huginn (2025), Mixture-of-Recursions (2025). See `BLUEPRINT_2026_11.md` §6.

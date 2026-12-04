@@ -155,3 +155,15 @@ Measure feature/candidate generation, head, criticality detector, any general mo
 Profile an owned local control before custom kernels. Record actual CPU/Mac/backend and memory scopes; a publisher's low-memory training example does not prove RTX 2060 fit. Authorized Colab retains complete-state resume and cumulative-budget requirements, never replacing local deployment evidence.
 
 General question/ordinal models, shared weights and distilled low-bit students remain later experiments. Calibration is task/domain/precision scoped, not one universal temperature. No download, training, kernel or benchmark is delivered here.
+
+## 13. Memory Lifetime and Packed Execution, 2026-10-23
+
+See [the memory-lifetime research plan](HATCHZIP_INSPIRED_MEMORY_LIFETIME_RESEARCH.md) for the archive-processing analogy and FlashAttention, Emformer, T-MAC and Folding Attention references. These motivate experiments, not dependencies or selected architecture.
+
+- ASR-MEM-02 formalizes the existing buffer-reuse follow-up: profile allocation owners, aliases, last consumers and asynchronous completion, then change one lifetime at fixed precision/context.
+- SHR-LIFE-PACK-01 compares a fixed quantized representation's expansion policy, tile scratch or compatible integer/lookup execution only when profiling justifies it. Different bit widths or QAT are separate comparisons.
+- SHR-LIFE-REPAIR-01 extends SHR-REPAIR-01 with explicit audio/feature/state retention and expiry. Cached state is not arbitrary replay evidence; expired evidence yields uncertainty, not fabricated correction.
+
+Keep inference reuse, durable session recovery and training checkpoints distinct. Original audio/model artifacts are not destructively consumed; recording retention has a separate permission/quota contract. Transcript commit does not establish acoustic truth or automatic eviction safety.
+
+Start with Zero unseen-audio and Tiny fixed bounded streaming, then profiling/INT8 and one isolated follow-up. Count startup, peak simultaneous allocations, source retention, queues, replay, lookup/unpack work and cold model residency. Preserve ASR-first ordering; TTS, general models and custom kernels do not block first dictation. All cards remain planned and unrun.

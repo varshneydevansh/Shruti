@@ -1,5 +1,7 @@
 # Shruti Architecture
 
+> Research overlay, 2026-11-05: [Blueprint, November 2026](BLUEPRINT_2026_11.md). Adds a renderer-first engine (weighted-transducer per-user script profile, dual-script entities, selective long-lookahead second pass, lattice store, GRPO-trained Tiny) and ONNX Runtime/sherpa-onnx as the shipping engine, with owned logic in the shared Rust `lipi-core`. Planned and unrun; does not replace the ASR-first sequence below.
+
 > ASR-first planning, 2026-10-22: [shared decision v0](SHARED_DECISION_CONTRACT_V0.md) and [the research map](LOCAL_DICTATION_AND_TYPED_DECISION_RESEARCH.md) add separate observations/policy, not a shared visual/acoustic model. TTS, full-duplex and general decisions remain later.
 
 For continuous listening, barge-in, simultaneous capture/playback, and asynchronous reasoning/tool delegation, see:

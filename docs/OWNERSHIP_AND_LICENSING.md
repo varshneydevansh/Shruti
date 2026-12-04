@@ -56,3 +56,9 @@ Every checkpoint records:
 - evaluation report;
 - runtime packages;
 - intended use and exclusions.
+
+## Open-Weights Amendment — [ADOPTED 2026-11-29 — lipi/CONSTITUTION.md Art. 20]
+
+**Adopted rule.** Permissively licensed open weights (Apache-2.0, MIT, BSD, OpenMDW-1.1) may be used as declared starting material, bases, or teachers behind `ShrutiTranscript` and our runtime interfaces. Every artifact records its license, hash, lineage, and inherited restrictions in the manifest and passes a per-artifact license check, because ports and conversions can carry different terms. Non-commercial weights (such as CC BY-NC `-Para`/`-Emotion` checkpoints) remain strictly excluded.
+
+**Owned work under the rule:** data curation, evaluation sets, `lipi-core`, verifiers, renderers, System-One Jev connectors, and fine-tunes. See `BLUEPRINT_2026_11.md` §5 and §9, and `lipi/CONSTITUTION.md` Art. 20.

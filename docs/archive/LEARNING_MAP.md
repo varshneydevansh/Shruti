@@ -2,6 +2,21 @@
 
 This map turns each concept into a project artifact. Reading is useful only when followed by an implementation, measurement, or explanation.
 
+## 2026-10-23 Systems Learning Supplement
+
+Detailed sequence and source map: [Memory Lifetime and Packed Execution](HATCHZIP_INSPIRED_MEMORY_LIFETIME_RESEARCH.md). Keep the existing Zero -> bounded Tiny -> profile/INT8 -> optional repair order. Reading or toy code is not recognition/deployment proof.
+
+| Concept | Why it matters | Proposed owned learning artifact |
+|---|---|---|
+| Liveness, aliasing and asynchronous dependencies | A buffer can be reused only after its last consumer finishes | Allocation timeline and one fixed-precision ASR-MEM-02 comparison |
+| STFT/resampler overlap and ring buffers | Incremental work must preserve acoustic frames, offsets and causal normalization | Same-context frame comparison before a separate caching experiment |
+| Arithmetic intensity and cache/SIMD tiling | Fewer FLOPs or bits may not reduce actual data movement/time | Fixed-shape toy matrix trace, then measured acoustic-layer bottleneck |
+| Packed scales, unpacking and accumulators | Small files may expand or require expensive scratch/tables | SHR-LIFE-PACK-01 representation and operator-parity report |
+| Evidence dependencies, queues and expiry | Reclaiming audio can remove a later correction opportunity | SHR-LIFE-REPAIR-01 bounded-horizon failure and risk/coverage report |
+| Journaling versus live reuse | Durable recovery is different from finishing an in-memory operation | Written separation of session recovery, training checkpoint and transcript commitment |
+
+Hatchzip supplies the lifetime analogy; FlashAttention, Emformer, T-MAC and Folding Attention supply existing IO/cache/low-bit/ASR prior art. Detailed algorithm review is still needed. All artifacts are proposed, not implemented. Custom kernels, TTS or a universal model must not displace the first working ASR control.
+
 ## 1. Chronological concept path
 
 | Order | Concept | Shruti use | Required artifact |
